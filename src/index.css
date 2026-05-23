@@ -146,3 +146,227 @@
 .gradient-border-hover:hover::after {
   left: 100%;
 }
+
+/* ==========================================
+   Premium Light Mode Dynamic Style overrides
+   ========================================== */
+html.light {
+  color-scheme: light;
+}
+
+.light body {
+  background-color: #f7f8fc;
+  color: #1a1b2b;
+}
+
+.light body::before {
+  opacity: 0.03;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #f7f8fc;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #dadbe6;
+}
+
+.light .glass-card {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(91, 78, 248, 0.08) !important;
+  box-shadow: 0 10px 30px -10px rgba(91, 78, 248, 0.08) !important;
+}
+
+.light .glass-nav {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  border-bottom: 1px solid rgba(91, 78, 248, 0.08) !important;
+  box-shadow: 0 4px 20px -5px rgba(91, 78, 248, 0.04) !important;
+}
+
+/* Overriding background grids in light mode */
+.light .grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(91, 78, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 78, 248, 0.04) 1px, transparent 1px) !important;
+}
+
+/* Floating animation blobs: make them softer and more refined */
+.light .bg-\[\#5b4ef8\]\/20 {
+  background-color: rgba(91, 78, 248, 0.08) !important;
+}
+
+.light .bg-\[\#00c8ff\]\/10 {
+  background-color: rgba(0, 200, 255, 0.06) !important;
+}
+
+.light .bg-\[\#f84ee6\]\/10 {
+  background-color: rgba(248, 78, 230, 0.05) !important;
+}
+
+/* Deep layout element overrides */
+.light section, .light footer {
+  background-color: transparent !important;
+}
+
+/* Standard color overrides to high contrast slate */
+.light h1.text-white,
+.light h2.text-white,
+.light h3.text-white,
+.light h4.text-white,
+.light h5.text-white,
+.light span.text-white,
+.light div.text-white,
+.light label {
+  color: #12121e !important;
+}
+
+.light p.text-gray-400,
+.light p.text-gray-500,
+.light span.text-gray-400,
+.light span.text-gray-500,
+.light div.text-gray-400,
+.light div.text-gray-500,
+.light a.text-gray-300,
+.light span.text-gray-300 {
+  color: #4b4d63 !important;
+}
+
+.light .border-white\/10 {
+  border-color: rgba(91, 78, 248, 0.08) !important;
+}
+
+.light .border-white\/5 {
+  border-color: rgba(91, 78, 248, 0.05) !important;
+}
+
+/* Button & interactive states */
+.light .bg-white {
+  background-color: #12121e !important;
+  color: #ffffff !important;
+}
+
+.light .bg-white:hover {
+  background-color: #00c8ff !important;
+  color: #ffffff !important;
+}
+
+.light .bg-transparent.border-white\/20 {
+  border-color: rgba(18, 18, 30, 0.25) !important;
+  color: #12121e !important;
+}
+
+.light .bg-transparent.border-white\/20:hover {
+  background-color: rgba(91, 78, 248, 0.06) !important;
+  border-color: #5b4ef8 !important;
+}
+
+.light .hover\:bg-white\/5:hover {
+  background-color: rgba(91, 78, 248, 0.04) !important;
+}
+
+.light .bg-\[\#0e0e1c\]\/80 {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.light .bg-\[\#07070f\]\/80 {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.light .bg-\[\#07070f\]\/90 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.light .bg-\[\#07070f\]\/60 {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Specific component nodes */
+.light .bg-\[\#07070f\] {
+  background-color: #ffffff !important;
+  border-color: rgba(91, 78, 248, 0.08) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02) !important;
+}
+
+.light .group:hover .bg-\[\#07070f\] {
+  border-color: rgba(91, 78, 248, 0.2) !important;
+}
+
+.light .group\/item {
+  background-color: #ffffff !important;
+  border-color: rgba(91, 78, 248, 0.06) !important;
+}
+
+.light .group\/item:hover {
+  border-color: rgba(91, 78, 248, 0.2) !important;
+}
+
+/* Navigation items on light theme */
+.light #app-navbar a:not([id="desktop-cta-btn"]) {
+  color: #4c4d5e;
+}
+
+.light #app-navbar a:not([id="desktop-cta-btn"]):hover {
+  color: #5b4ef8;
+}
+
+.light #app-navbar.glass-nav a:not([id="desktop-cta-btn"]) {
+  color: #12121e;
+}
+
+/* Contact Inputs layout */
+.light input, .light textarea, .light select {
+  background-color: #ffffff !important;
+  color: #12121e !important;
+  border-color: rgba(91, 78, 248, 0.15) !important;
+}
+
+.light input:focus, .light textarea:focus, .light select:focus {
+  border-color: #5b4ef8 !important;
+  box-shadow: 0 0 0 1px #5b4ef8 !important;
+}
+
+/* Text transparency decorations (Process steps) */
+.light .text-white\/5 {
+  color: rgba(91, 78, 248, 0.04) !important;
+}
+
+.light .text-white\/10 {
+  color: rgba(91, 78, 248, 0.06) !important;
+}
+
+/* Mobile responsive menu */
+.light .md\:hidden button {
+  color: #12121e !important;
+}
+
+.light .bg-\[\#0e0e1c\] {
+  background-color: #ffffff !important;
+  border-left-color: rgba(91, 78, 248, 0.08) !important;
+  box-shadow: -10px 0 32px rgba(0, 0, 0, 0.04) !important;
+}
+
+.light .border-b.border-white\/5 {
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .border-l.border-white\/5 {
+  border-left-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .md\:hidden .bg-\[\#0e0e1c\] a {
+  color: #3b3c4f !important;
+  border-bottom-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .md\:hidden .bg-\[\#0e0e1c\] a:hover {
+  color: #5b4ef8 !important;
+}
+
+.light .md\:hidden .bg-\[\#0e0e1c\] button {
+  color: #ffffff !important;
+}
+

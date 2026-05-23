@@ -48,24 +48,40 @@ export default function Hero() {
         {/* Heading using Bebas Neue */}
         <h1 className="text-5xl sm:text-7xl md:text-8xl font-bebas tracking-wide text-white leading-[1.05] max-w-5xl mb-6">
           WE{" "}
-          <span className="relative inline-block">
+          <motion.span
+            layout
+            transition={{ type: "spring", stiffness: 380, damping: 35 }}
+            className="relative inline-flex items-center overflow-hidden"
+          >
             {/* Invisible spacer to reserve width/height and maintain pixel-perfect baseline alignment */}
             <span className="invisible select-none opacity-0" aria-hidden="true">
               {words[currentWordIndex]}
             </span>
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={words[currentWordIndex]}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                className="absolute left-0 top-0 w-full h-full gradient-text text-left"
+                className="absolute left-0 top-0 w-full h-full flex flex-row whitespace-nowrap"
               >
-                {words[currentWordIndex]}
+                {words[currentWordIndex].split("").map((char, index) => (
+                  <motion.span
+                    key={`${words[currentWordIndex]}-${index}`}
+                    initial={{ opacity: 0, y: "80%", rotateX: -70, filter: "blur(6px)" }}
+                    animate={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: "-80%", rotateX: 70, filter: "blur(6px)" }}
+                    transition={{
+                      duration: 0.55,
+                      ease: [0.16, 1, 0.3, 1], // premium custom cubic-bezier ease
+                      delay: index * 0.04
+                    }}
+                    style={{ transformOrigin: "50% 100%" }}
+                    className="inline-block gradient-text text-left select-none font-bebas"
+                  >
+                    {char === " " ? "\u00A0" : char}
+                  </motion.span>
+                ))}
               </motion.span>
             </AnimatePresence>
-          </span>{" "}
+          </motion.span>{" "}
           <br className="sm:hidden" />
           DIGITAL EXPERIENCES
         </h1>

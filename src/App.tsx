@@ -1,3 +1,6 @@
+import { useState, useEffect } from "react";
+import { Sun, Moon } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -10,6 +13,30 @@ import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
 
 export default function App() {
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("devistic-theme");
+      return (saved as "dark" | "light") || "dark";
+    }
+    return "dark";
+  });
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (theme === "light") {
+      root.classList.add("light");
+      root.classList.remove("dark");
+    } else {
+      root.classList.add("dark");
+      root.classList.remove("light");
+    }
+    localStorage.setItem("devistic-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
   const handleScrollToContact = () => {
     const contactSection = document.getElementById("contact");
     if (contactSection) {
@@ -62,6 +89,44 @@ export default function App() {
         <Footer />
         
       </div>
+
+      {/* Premium Floating Dark & Light Mode Toggle */}
+      <div className="fixed bottom-6 right-6 z-[9999]">
+        <motion.button
+          id="theme-toggle-btn"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={toggleTheme}
+          className="w-12 h-12 rounded-full cursor-pointer flex items-center justify-center bg-[#12121e] border border-white/10 shadow-lg text-white transition-all duration-300 hover:border-[#00c8ff] hover:shadow-[0_0_20px_rgba(0,200,255,0.3)]"
+          title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
+          aria-label="Toggle Theme"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            {theme === "dark" ? (
+              <motion.div
+                key="moon"
+                initial={{ rotate: -45, scale: 0.5, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 45, scale: 0.5, opacity: 0 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+              >
+                <Moon className="w-5 h-5 text-[#00c8ff]" />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="sun"
+                initial={{ rotate: 45, scale: 0.5, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: -45, scale: 0.5, opacity: 0 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+              >
+                <Sun className="w-5 h-5 text-amber-500" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.button>
+      </div>
+
     </div>
   );
 }
