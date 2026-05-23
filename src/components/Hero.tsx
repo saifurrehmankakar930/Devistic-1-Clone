@@ -48,15 +48,19 @@ export default function Hero() {
         {/* Heading using Bebas Neue */}
         <h1 className="text-5xl sm:text-7xl md:text-8xl font-bebas tracking-wide text-white leading-[1.05] max-w-5xl mb-6">
           WE{" "}
-          <span className="inline-block relative min-w-[180px] sm:min-w-[280px] md:min-w-[340px] text-left">
+          <span className="relative inline-block">
+            {/* Invisible spacer to reserve width/height and maintain pixel-perfect baseline alignment */}
+            <span className="invisible select-none opacity-0" aria-hidden="true">
+              {words[currentWordIndex]}
+            </span>
             <AnimatePresence mode="wait">
               <motion.span
                 key={words[currentWordIndex]}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.4 }}
-                className="absolute left-0 top-0 w-full text-center sm:text-left gradient-text"
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="absolute left-0 top-0 w-full h-full gradient-text text-left"
               >
                 {words[currentWordIndex]}
               </motion.span>
